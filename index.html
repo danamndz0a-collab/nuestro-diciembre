@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#650f20">
+<title>Nuestro diciembre · Calendario de Adviento</title>
+<style>
+:root{--wine:#681526;--wine2:#8f2638;--gold:#c8a45d;--cream:#fffaf0;--ink:#38252a;--muted:#806b6b;--line:#eadcc5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#fff 0,#fbf1e4 42%,#f3e5d8 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{padding:14px 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8d8bf;background:#fff9efcc;position:sticky;top:0;z-index:4;backdrop-filter:blur(8px)}
+.brand{color:var(--wine);font-weight:bold;letter-spacing:.08em;font-size:13px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--gold);background:var(--wine);color:white;padding:10px 16px;border-radius:30px;font-size:14px}.btn.light{background:transparent;color:var(--wine)}.btn.gold{background:var(--gold);border-color:var(--gold);color:#38252a}
+main{max-width:1050px;margin:auto;padding:35px 18px 70px}.hero{text-align:center;padding:32px 12px 24px}.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}.hero h1{font-size:clamp(36px,7vw,68px);font-weight:normal;color:var(--wine);margin:12px 0}.hero p{color:var(--muted);font-style:italic;font-size:18px}
+.gift-wrap{display:flex;justify-content:center;margin:30px auto 25px}.gift{width:150px;height:130px;position:relative;cursor:pointer;animation:bob 2.4s infinite ease-in-out;filter:drop-shadow(0 12px 12px #6b243333)}.gift-box{position:absolute;bottom:0;width:150px;height:95px;background:linear-gradient(120deg,#74172a,#a82b3c);border:2px solid var(--gold);border-radius:5px}.gift-lid{position:absolute;top:22px;left:-8px;width:166px;height:28px;background:linear-gradient(#d9bb78,#b68c43);border-radius:5px;z-index:2}.ribbon-v{position:absolute;left:63px;bottom:0;width:24px;height:95px;background:#d9bb78;z-index:1}.bow{position:absolute;top:0;left:55px;width:40px;height:30px;border:8px solid var(--gold);border-radius:50% 50% 0 50%;transform:rotate(25deg);z-index:3}.bow:after{content:"";position:absolute;width:40px;height:30px;border:8px solid var(--gold);border-radius:50% 50% 50% 0;left:18px;top:-8px;transform:rotate(-48deg)}@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+.panel{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px #5c2a1a0d;margin:20px 0}.panel h2{color:var(--wine);font-weight:normal;margin-top:0}.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.door{min-height:112px;border:1px solid #d5b77b;border-radius:14px;background:linear-gradient(145deg,#8b2032,#5e1020);color:#fff8e8;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 5px 12px #4c18201c;transition:.2s}.door:hover{transform:translateY(-3px)}.door .num{font-size:31px;color:#e4c780}.door small{font:11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}.door.locked{background:linear-gradient(145deg,#d8cbb8,#b9a88f);color:#6f6256;border-color:#c8b99f;cursor:not-allowed}.door.locked .num{color:#fff}.door.done:after{content:"♥";position:absolute;right:10px;top:8px;color:#f0d28a}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font:12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fffefa;color:var(--ink)}textarea{min-height:85px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.day-content{white-space:pre-wrap;line-height:1.6}.media{max-width:100%;border-radius:12px;margin:8px 0}.media-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+footer{text-align:center;color:#9a8179;font-size:12px;padding:30px}
+.modal{position:fixed;inset:0;background:#241016a8;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.modal-card{background:var(--cream);border:1px solid var(--gold);border-radius:20px;padding:24px;max-width:620px;width:100%;max-height:90vh;overflow:auto}.modal-card h2{color:var(--wine);font-weight:normal}.close{float:right;border:0;background:none;font-size:24px;color:var(--wine)}
+.notice{padding:12px;border-radius:10px;background:#f6eddd;color:#705b43;font:13px Arial,sans-serif;line-height:1.5}
+@media(max-width:650px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.door{min-height:92px}.two{grid-template-columns:1fr}header{padding:12px}.top-actions .btn{padding:8px 11px}.hero{padding-top:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ NUESTRO DICIEMBRE ✦</div><div class="top-actions"><button class="btn light" id="editBtn">Editar calendario</button><button class="btn" id="shareBtn">Compartir ♡</button></div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Una cuenta regresiva para dos</div>
+<h1 id="mainTitle">24 días para celebrar lo nuestro</h1>
+<p id="subtitle">Pequeños detalles, grandes recuerdos.</p>
+<div class="gift-wrap"><div class="gift" id="gift" role="button" tabindex="0" aria-label="Abrir regalo"><div class="bow"></div><div class="gift-lid"></div><div class="gift-box"></div><div class="ribbon-v"></div></div></div>
+<button class="btn gold" id="startBtn">Abrir nuestro regalo</button>
+<p class="muted" id="coupleNames"></p>
+</section>
+<section class="panel" id="calendar">
+<h2 style="text-align:center">Nuestro calendario de Adviento</h2>
+<p class="muted" style="text-align:center">Una ventanita nueva cada día. Las fechas anteriores también quedan disponibles.</p>
+<div class="grid" id="doors"></div>
+</section>
+<section class="panel">
+<h2>Un espacio para ustedes</h2>
+<p class="muted">Cada pareja puede personalizar su calendario, guardar sus respuestas y compartir su enlace privado con quien quiera.</p>
+<div class="notice">Este proyecto usa un enlace difícil de adivinar, pero no es una caja fuerte: cualquier persona que reciba el enlace podrá ver y editar el calendario. No agreguen datos sensibles.</div>
+</section>
+</main>
+<footer>Hecho con cariño para compartir momentos. ✦</footer>
+
+<div class="modal hidden" id="setupModal"><div class="modal-card">
+<button class="close" data-close="setupModal">×</button><h2>Crear su calendario ♡</h2>
+<p class="muted">Pongan sus nombres y personalicen el comienzo de su historia.</p>
+<div class="two"><div class="field"><label>Nombre de la primera persona</label><input id="name1" placeholder="Tu nombre"></div><div class="field"><label>Nombre de la segunda persona</label><input id="name2" placeholder="Su nombre"></div></div>
+<div class="field"><label>Título del calendario</label><input id="titleInput" placeholder="24 días para celebrar lo nuestro"></div>
+<div class="field"><label>Mensaje de portada</label><textarea id="subtitleInput" placeholder="Un diciembre lleno de detalles..."></textarea></div>
+<p class="notice">Al guardar se creará un enlace único para este calendario. Para que los dos puedan editar y responder desde distintos teléfonos, configura la base de datos gratuita siguiendo LEEME.md.</p>
+<button class="btn" id="saveSetup">Guardar y crear enlace</button>
+</div></div>
+
+<div class="modal hidden" id="dayModal"><div class="modal-card">
+<button class="close" data-close="dayModal">×</button><div class="eyebrow" id="dayEyebrow">DÍA 1</div><h2 id="dayTitle">Una pregunta para dos</h2><div id="dayBody" class="day-content"></div>
+<div id="dayMedia"></div>
+<div class="field"><label>Tu respuesta / recuerdo</label><textarea id="answerInput" placeholder="Escribe aquí..."></textarea></div>
+<div class="field"><label>Nombre de quien responde</label><input id="answerName" placeholder="Tu nombre"></div>
+<button class="btn" id="saveAnswer">Guardar respuesta</button>
+<div id="answers" class="muted" style="margin-top:14px"></div>
+</div></div>
+
+<div class="modal hidden" id="editModal"><div class="modal-card">
+<button class="close" data-close="editModal">×</button><h2>Personaliza su calendario ✨</h2>
+<p class="muted">Elige un día para editar su título, consigna y enlaces multimedia.</p>
+<div class="field"><label>Día</label><select id="editDay"></select></div>
+<div class="field"><label>Título</label><input id="editTitle"></div>
+<div class="field"><label>Actividad, acertijo o mensaje</label><textarea id="editBody"></textarea></div>
+<div class="field"><label>Enlace de foto, audio, música o video</label><input id="editMedia" placeholder="https://..."></div>
+<div class="field"><label>Tipo de contenido</label><select id="editType"><option value="link">Enlace / TikTok / música</option><option value="image">Fotografía</option><option value="audio">Audio</option><option value="video">Video</option></select></div>
+<button class="btn" id="saveDay">Guardar cambios</button>
+</div></div>
+
+<script>
+const SUPABASE_URL = "PEGA_AQUI_TU_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_CLAVE_PUBLICA_ANON";
+const samples = [
+["El comienzo","Cada uno diga tres cosas que le gustaría vivir juntos este diciembre. Guarden sus respuestas para leerlas al final."],
+["Adivina el recuerdo","Pista: piensa en un momento que siempre te hace sonreír. Describe el recuerdo con tres emojis y deja que tu pareja lo adivine."],
+["Rompecabezas de palabras","Ordena estas palabras para descubrir el mensaje: JUNTOS / ES / MI / LUGAR / FAVORITO. Después inventen su propia frase."],
+["La pregunta secreta","¿Qué pequeño detalle te hace sentir querido/a y quizá nunca has pedido?"],
+["Búsqueda del tesoro","Encuentra en tu galería una foto que represente un día feliz. Súbela o comparte el enlace y cuenta por qué la elegiste."],
+["Memoria de dos","Cada quien escriba cinco cosas que recuerde de su primera conversación. Comparen cuántas coinciden."],
+["Adivinanza navideña","No soy estrella, pero brillo; no soy abrazo, pero doy calor. En diciembre aparezco y reúno corazones. ¿Qué soy? (Pista: tiene lucecitas)."],
+["Playlist compartida","Añadan una canción que les recuerde a la otra persona. Compartan el enlace y expliquen su elección."],
+["Dos verdades y un deseo","Escribe dos cosas verdaderas de su historia y un deseo para el futuro. La otra persona adivina cuál es el deseo."],
+["El dibujo misterioso","Dibujen por separado un recuerdo compartido usando solo cinco trazos. Compartan las fotos y adivinen."],
+["Mini trivia","¿Cuál es la comida favorita de tu pareja? ¿Qué canción canta cuando está feliz? ¿Qué lugar quiere visitar? Comprueben cuánto saben."],
+["Mensaje de voz","Graba un audio de máximo un minuto contando algo que agradeces de la otra persona. Añade aquí el enlace."],
+["El código secreto","Descifra: 12-21-26. Usa A=1, B=2... ¿Qué palabra aparece? Después inventen un código propio."],
+["Un plan sorpresa","Cada persona propone una cita sencilla que puedan hacer juntos, en persona o a distancia."],
+["Encuentra las coincidencias","En un minuto, escriban cosas que les gustan a ambos. ¿Cuántas coincidencias encuentran?"],
+["Foto recreada","Elijan una foto antigua y recreen la pose. Guarden las dos imágenes en este día."],
+["El acertijo del corazón","Cuanto más se comparte, más crece; no se compra ni se guarda en una caja. ¿Qué es?"],
+["Carta de cinco líneas","Escribe cinco líneas: algo que admiro, algo que recuerdo, algo que agradezco, algo que sueño y algo que prometo cuidar."],
+["TikTok para nosotros","Compartan un TikTok que describa su relación o que quieran recrear juntos. Peguen el enlace."],
+["El mapa de sueños","Anoten tres lugares que quieren conocer juntos y elijan cuál sería el primero."],
+["Reto de cumplidos","Díganse tres cumplidos que no tengan que ver con la apariencia. Guarden aquí el favorito."],
+["El futuro en una palabra","Cada uno elige una palabra para describir cómo imagina su próximo año juntos. Expliquen por qué."],
+["La caja de recuerdos","Compartan una foto, audio o video favorito de su historia y cuenten qué lo hace especial."],
+["Carta final","Escriban una carta para cerrar el calendario: qué disfrutaron, qué aprendieron y qué desean seguir construyendo. Firmen con sus nombres y un corazón. ♥"]
+];
+let calendar = {name1:"",name2:"",title:"24 días para celebrar lo nuestro",subtitle:"Pequeños detalles, grandes recuerdos.",days:samples.map((x,i)=>({title:x[0],body:x[1],media:"",type:"link"})),answers:{}};
+let currentId = null, currentDay = 1, supabase = null;
+const $=id=>document.getElementById(id);
+function uuid(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function configured(){return SUPABASE_URL.startsWith("https://")&&SUPABASE_ANON_KEY.startsWith("ey")}
+async function initDB(){
+ if(!configured())return;
+ const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";document.head.appendChild(s);
+ await new Promise(r=>s.onload=r);supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+}
+function render(){
+ $("mainTitle").textContent=calendar.title;$("subtitle").textContent=calendar.subtitle;
+ $("coupleNames").textContent=[calendar.name1,calendar.name2].filter(Boolean).join(" ♥ ");
+ $("doors").innerHTML="";
+ calendar.days.forEach((d,i)=>{let n=i+1, unlocked=n<=new Date().getDate() || new URLSearchParams(location.search).get("preview")==="1";
+ let b=document.createElement("button");b.className="door"+(!unlocked?" locked":"")+(calendar.answers[n]?.length?" done":"");
+ b.innerHTML=`<span class="num">${String(n).padStart(2,"0")}</span><small>${unlocked?"Abrir sorpresa":"Bloqueado"}</small>`;
+ b.disabled=!unlocked;b.onclick=()=>openDay(n);$("doors").appendChild(b)});
+}
+function open(id){$(id).classList.remove("hidden")}function close(id){$(id).classList.add("hidden")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
+$("gift").onclick=$("startBtn").onclick=()=>{$("calendar").scrollIntoView({behavior:"smooth"});$("gift").style.animation="none"};
+$("editBtn").onclick=()=>{if(!currentId){$("name1").value=calendar.name1;$("name2").value=calendar.name2;$("titleInput").value=calendar.title;$("subtitleInput").value=calendar.subtitle;open("setupModal")}else{fillEditor();open("editModal")}};
+$("saveSetup").onclick=async()=>{
+ calendar.name1=$("name1").value.trim();calendar.name2=$("name2").value.trim();calendar.title=$("titleInput").value||calendar.title;calendar.subtitle=$("subtitleInput").value||calendar.subtitle;
+ if(!currentId)currentId=uuid();
+ await saveCloud();history.replaceState({}, "", "?id="+currentId);close("setupModal");render();
+};
+$("shareBtn").onclick=async()=>{if(!currentId){open("setupModal");return}let url=location.href;try{await navigator.clipboard.writeText(url);alert("¡Enlace copiado! Ya puedes enviarlo por WhatsApp.")}catch{prompt("Copia este enlace para compartir:",url)}};
+function fillEditor(){let s=$("editDay");s.innerHTML="";calendar.days.forEach((d,i)=>s.add(new Option("Día "+(i+1),i+1)));loadEditor()}
+function loadEditor(){let i=+$("editDay").value-1,d=calendar.days[i];$("editTitle").value=d.title;$("editBody").value=d.body;$("editMedia").value=d.media||"";$("editType").value=d.type||"link"}
+$("editDay").onchange=loadEditor;
+$("saveDay").onclick=async()=>{let i=+$("editDay").value-1;calendar.days[i]={title:$("editTitle").value,body:$("editBody").value,media:$("editMedia").value.trim(),type:$("editType").value};await saveCloud();close("editModal");render()};
+function openDay(n){currentDay=n;let d=calendar.days[n-1];$("dayEyebrow").textContent="DÍA "+n+" · DICIEMBRE";$("dayTitle").textContent=d.title;$("dayBody").textContent=d.body;
+let m=$("dayMedia");m.innerHTML="";if(d.media){let u=d.media;if(d.type==="image"){let im=document.createElement("img");im.src=u;im.className="media";im.alt="Recuerdo compartido";m.append(im)}else if(d.type==="audio"){let a=document.createElement("audio");a.controls=true;a.src=u;m.append(a)}else if(d.type==="video"&&/direct|\\.mp4|\\.webm/i.test(u)){let v=document.createElement("video");v.controls=true;v.src=u;v.className="media";m.append(v)}else{let a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent="Abrir contenido compartido ↗";m.append(a)}}
+$("answerInput").value="";$("answerName").value="";showAnswers();open("dayModal")}
+function showAnswers(){let arr=calendar.answers[currentDay]||[];$("answers").innerHTML=arr.map(a=>`<p><b>${escapeHtml(a.name||"Alguien")}:</b> ${escapeHtml(a.text)}</p>`).join("")||"Todavía no hay respuestas."}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("saveAnswer").onclick=async()=>{let t=$("answerInput").value.trim();if(!t)return alert("Escribe tu respuesta antes de guardar.");calendar.answers[currentDay]??=[];calendar.answers[currentDay].push({name:$("answerName").value.trim(),text:t});await saveCloud();showAnswers();render();$("answerInput").value=""};
+async function saveCloud(){
+ if(!supabase){localStorage.setItem("adviento-"+currentId,JSON.stringify(calendar));return}
+ const {error}=await supabase.from("calendars").upsert({id:currentId,data:calendar,updated_at:new Date().toISOString()});if(error)alert("No se pudo sincronizar: "+error.message);
+}
+async function loadCloud(){
+ const id=new URLSearchParams(location.search).get("id");if(!id)return;
+ currentId=id;
+ if(supabase){const {data,error}=await supabase.from("calendars").select("data").eq("id",id).maybeSingle();if(data?.data)calendar=data.data;else if(error)console.warn(error)}
+ else {let raw=localStorage.getItem("adviento-"+id);if(raw)calendar=JSON.parse(raw)}
+}
+(async()=>{await initDB();await loadCloud();render();if(!currentId){$("editBtn").textContent="Crear mi calendario"}else $("editBtn").textContent="Editar calendario"})();
+</script>
+</body></html>
